@@ -6,7 +6,7 @@
 
 **Do not load this when:** you are deciding which item type a fact should conceptually carry (`references/types.md`), or diagnosing a resolution failure against one concrete DTS (`references/dts.md`).
 
-XBRL 2.1 (2003) is deliberately minimal: seven label roles, a small set of item types, a linkbase mechanism. Real-world filings (ESEF, US-GAAP, IFRS, SBR) need more. XBRL International publishes those extensions through **registries**: versioned, community-maintained lists of URIs and types that act as de facto standards. This file covers the two most consequential, **Label Role Registry (LRR)** and **Data Types Registry (DTR)**, plus URI resolution (xsi, xml:base, XML Catalogs).
+XBRL 2.1 (2003) is deliberately minimal: a fixed set of standard label roles, a small set of item types, a linkbase mechanism. Real-world filings (ESEF, US-GAAP, IFRS, SBR) need more. XBRL International publishes those extensions through **registries**: versioned, community-maintained lists of URIs and types that act as de facto standards. This file covers the two most consequential, **Label Role Registry (LRR)** and **Data Types Registry (DTR)**, plus URI resolution (xsi, xml:base, XML Catalogs).
 
 XBRL International registries index: https://specifications.xbrl.org/spec-group-index-registries.html. It lists LRR, DTR, Units Registry, Functions Registry, and the separately versioned Inline XBRL Transformation Registry.
 
@@ -21,9 +21,12 @@ XBRL International registries index: https://specifications.xbrl.org/spec-group-
 
 ### Purpose
 
-XBRL 2.1 §5.2.2.2.2 defines exactly seven standard label roles:
-`label`, `terseLabel`, `verboseLabel`, `totalLabel`,
-`periodStartLabel`, `periodEndLabel`, `documentation`. The LRR
+XBRL 2.1 §5.2.2.2.2 (Table 8) defines the standard label roles:
+`label`, `terseLabel`, `verboseLabel`, their `positive*`, `negative*`
+and `zero*` variants, `totalLabel`, `periodStartLabel`,
+`periodEndLabel`, `documentation`, and the six guidance roles
+`definitionGuidance`, `disclosureGuidance`, `presentationGuidance`,
+`measurementGuidance`, `commentaryGuidance`, `exampleGuidance`. The LRR
 registers additional `<link:label>` `xlink:role` URIs that taxonomy
 authors and renderers have agreed on across jurisdictions. The current
 version is **LRR 2.0**, published at
@@ -85,11 +88,10 @@ The LRR additionally registers **arc-roles**, including:
 - ESMA's `wider-narrower` for ESEF anchoring: `http://www.esma.europa.eu/xbrl/esef/arcrole/wider-narrower`
 - 2023 OIM arc-roles: `instant-inflow`, `instant-outflow`, `instant-contra`, `instant-accrual`, `trait-concept`, `class-subclass`, `trait-domain`.
 
-> **Honest gap note:** `commentaryGuidance` / `disclosureGuidance` /
-> `exampleGuidance` / `presentationGuidance` / `measurementGuidance` /
-> `definitionGuidance` / `placementGuidance` were **not present** in
-> the LRR 2.0 content fetched. They appear to be a US-GAAP / FASB
-> Reference Guide convention rather than registered LRR roles.
+> **Note:** The six guidance roles (`commentaryGuidance` and the others
+> listed above) are not in LRR 2.0. They are standard XBRL 2.1 roles
+> (base `http://www.xbrl.org/2003/role/`), not a US-GAAP convention.
+> `placementGuidance` is in neither XBRL 2.1 nor LRR 2.0.
 
 ### Adoption
 
